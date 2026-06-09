@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1: Marketing Communication Master Lecture Slides</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f141c;
+            color: #2d3748;
+            line-height: 1.5;
+        }
+
+        /* Container for Presentation Layout */
+        .presentation-container {
+            display: block;
+        }
+
+        /* Individual Slide Canvas */
+        .slide {
+            width: 297mm; /* True Landscape A4 Aspect Ratio standard */
+            height: 210mm;
+            background-color: #ffffff;
+            margin: 30px auto;
+            padding: 20mm 20mm 15mm 20mm;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: block;
+            page-break-after: always;
+        }
+
+        /* Theme Accent Palette */
+        :root {
+            --primary-dark: #1a2530;
+            --accent-gold: #d4af37;
+            --accent-blue: #2b6cb0;
+            --bg-light: #f7fafc;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+        }
+
+        /* Title Slide Layout */
+        .slide.title-slide {
+            background: linear-gradient(135deg, #1a2530 0%, #0f141c 100%);
+            color: #ffffff;
+            display: table;
+            width: 297mm;
+        }
+
+        .title-slide-inner {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: center;
+            padding: 0 25mm;
+        }
+
+        .title-slide h1 {
+            font-size: 36pt;
+            font-weight: 700;
+            color: var(--accent-gold);
+            line-height: 1.2;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .title-slide h2 {
+            font-size: 20pt;
+            font-weight: 300;
+            color: #e2e8f0;
+            margin-bottom: 35px;
+        }
+
+        .title-slide .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background-color: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-size: 11pt;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        /* Standard Slide Header System */
+        .slide-header {
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .slide-header .topic-tag {
+            font-size: 11pt;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .slide-header h2 {
+            font-size: 24pt;
+            color: var(--primary-dark);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Slide Content Architectures */
+        .slide-content {
+            font-size: 13.5pt;
+            color: #4a5568;
+        }
+
+        .slide-content p {
+            margin-bottom: 15px;
+        }
+
+        /* Standard Typography Blocks */
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        li strong {
+            color: var(--primary-dark);
+        }
+
+        /* Grid Framework Emulation using Table Layout elements */
+        .grid-table {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            margin-top: 15px;
+            border-collapse: separate;
+            border-spacing: 15px 0;
+        }
+
+        .grid-col {
+            display: table-cell;
+            vertical-align: top;
+            background-color: var(--bg-light);
+            padding: 15px;
+            border-radius: 6px;
+            border-top: 3px solid var(--primary-dark);
+        }
+
+        .grid-col.accent {
+            border-top-color: var(--accent-blue);
+        }
+
+        .grid-col.gold {
+            border-top-color: var(--accent-gold);
+        }
+
+        .col-title {
+            font-weight: 700;
+            font-size: 14pt;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        /* Visual Callout Elements */
+        .box-callout {
+            background-color: #f8fafc;
+            border-left: 5px solid var(--primary-dark);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .box-callout.highlight {
+            background-color: #fffaf0;
+            border-left-color: var(--accent-gold);
+        }
+
+        .box-callout-title {
+            font-weight: bold;
+            font-size: 14pt;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        /* Tabular Data Architectures */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 12pt;
+        }
+
+        .data-table th {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+
+        /* Universal Sticky Footer System */
+        .slide-footer {
+            position: absolute;
+            bottom: 12mm;
+            left: 20mm;
+            right: 20mm;
+            border-top: 1px solid var(--border-color);
+            padding-top: 8px;
+            font-size: 9.5pt;
+            color: var(--text-muted);
+        }
+
+        .slide-footer .page-number {
+            float: right;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        /* Math and Models Formatting */
+        .math-text {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+            color: #b7791f;
+        }
+
+        /* Printing Adjustments */
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+            .slide {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+
+        <div class="slide title-slide">
+            <div class="title-slide-inner">
+                <span class="badge">Lecture Blueprint</span>
+                <h1>Unit 1: Marketing Communication & Advertising</h1>
+                <h2>Syllabus-Aligned Instructional Presentation Deck</h2>
+                <div style="font-size: 13pt; color: #a0aec0; letter-spacing: 1px; margin-top: 20px;">
+                    Theoretical Foundations, Process Architectures, Macro Impacts, & The DAGMAR Framework
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <span class="topic-tag">Syllabus Mapping</span>
+                <h2>Course Agenda & Module Index (1 of 2)</h2>
+            </div>
+            <div class="slide-content">
+                <p>This master lecture framework provides strict compliance with all standard core university modules for Integrated Marketing Communication. Below is the structural architectural breakdown:</p>
+                <div class="grid-table">
+                    <div class="grid-col">
+                        <div class="col-title">Part I: MarCom Foundations</div>
+                        <ul>
+                            <li><strong>Slide 4:</strong> Core Meaning of Marketing Communication</li>
+                            <li><strong>Slide 5:</strong> Structural Communication Objectives</li>
+                            <li><strong>Slide 6:</strong> The Triad Framework: Inform, Persuade, Remind</li>
+                            <li><strong>Slide 7:</strong> Conceptual Evolution of Corporate Promotion</li>
+                        </ul>
+                    </div>
+                    <div class="grid-col accent">
+                        <div class="col-title">Part II: IMC Concepts & Processes</div>
+                        <ul>
+                            <li><strong>Slide 8:</strong> Integrated Marketing Communication (IMC) Concept</li>
+                            <li><strong>Slide 9:</strong> The Paradigm Shift to Consumer Centricity</li>
+                            <li><strong>Slide 10:</strong> Structural Drivers of Market Integration</li>
+                            <li><strong>Slide 11:</strong> Barriers & Implementation Frictions in IMC</li>
+                            <li><strong>Slide 12:</strong> The Structured 6-Stage Planning Process</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Unit 1: Marketing Communication Master Lecture Series</span>
+                <span class="page-number">2</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <span class="topic-tag">Syllabus Mapping</span>
+                <h2>Course Agenda & Module Index (2 of 2)</h2>
+            </div>
+            <div class="slide-content">
+                <div class="grid-table">
+                    <div class="grid-col gold">
+                        <div class="col-title">Part III: The Promotion Mix & Advertising</div>
+                        <ul>
+                            <li><strong>Slide 13:</strong> The Promotional Mix Matrix Architecture</li>
+                            <li><strong>Slide 14:</strong> Elements: Advertising, PR, Sales Promotions</li>
+                            <li><strong>Slide 15:</strong> Elements: Direct Marketing & Personal Selling</li>
+                            <li><strong>Slide 16:</strong> Channel Infrastructure: Personal vs. Non-Personal</li>
+                            <li><strong>Slide 17:</strong> Strategic Selection Drivers (PLC, Push vs. Pull)</li>
+                            <li><strong>Slide 18:</strong> Advertising Definition & Legal Parameters</li>
+                            <li><strong>Slide 19:</strong> Operational Objectives of Advertising</li>
+                            <li><strong>Slide 20:</strong> Economic & Corporate Roles of Advertising</li>
+                        </ul>
+                    </div>
+                    <div class="grid-col">
+                        <div class="col-title">Part IV: Typologies, Macro Issues, & DAGMAR</div>
+                        <ul>
+                            <li><strong>Slide 21:</strong> Structural Classifications of Advertising</li>
+                            <li><strong>Slide 22:</strong> Geographic & Target Audience Parameters</li>
+                            <li><strong>Slide 23:</strong> Media Platforms & Functional Purposes</li>
+                            <li><strong>Slide 24:</strong> Macro-Economic Consequences of Advertising</li>
+                            <li><strong>Slide 25:</strong> Social Consequences & Cultural Reflections</li>
+                            <li><strong>Slide 26:</strong> Ethical Violations & Deceptive Practices</li>
+                            <li><strong>Slide 27:</strong> Regulatory Frameworks & Self-Regulation</li>
+                            <li><strong>Slide 28:</strong> The DAGMAR Approach: Theoretical Origins</li>
+                            <li><strong>Slide 29:</strong> The DAGMAR Communication Hierarchy</li>
+                            <li><strong>Slide 30:</strong> Actionable Metrics, SMART Settings, & Limitations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Unit 1: Marketing Communication Master Lecture Series</span>
+                <span class="page-number">3</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <span class="topic-tag">Part I: MarCom Foundations</span>
+                <h2>Marketing Communication: Meaning and Essence</h2>
+            </div>
+            <div class="slide-content">
+                <p><strong>Marketing Communication (MarCom)</strong> represents the collective array of strategic business methods, media channels, interactive promotional architectures, and symbolic messaging tools used by an enterprise to interface with prospective buyers, market intermediaries, and society.</p>
+                <div class="box-callout">
+                    <div class="box-callout-title">Operational Essence within Marketing Mix (The 4th P)</div>
+                    While Product handles utility, Price handles financial capture, and Place handles systemic availability, <strong>Promotion (MarCom)</strong> handles the strategic bridge of meaning, customer conversion, values alignment, and corporate narrative management.
+                </div>
+                <p>MarCom functions as the humanizing and identity-driven voice of an organization, changing raw physical specifications into desirable consumer values.</p>
+            </div>
+            <div class="slide-footer">
+                <span>Unit 1: Marketing Communication Master Lecture Series</span>
+                <span class="page-number">4</span>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header">
+                <span class="topic-tag">Part I: MarCom Foundations</span>
+                <h2>Strategic Objectives of Marketing Communication</h2>
+            </div>
+            <div class="slide-content">
+                <p>Corporate communication initiatives avoid random distribution; they seek to move target segments along specific psychological and behavioral pathways:</p>
+                <ul>
+                    <li><strong>Value Expression:</strong> Explicitly communicating product utility, quality metrics, and distinct
